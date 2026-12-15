@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subscription Still Active After Payment Failed: Four Fields Called “Active”</title>
+<meta name="description" content="Your card was declined but the plan still says active. Four different fields read “active” after a failed payment, written by four different systems on four different schedules. How to tell which one you are looking at, what Adobe and Microsoft actually do, and why cancelling to “fix” it makes it worse.">
+<link rel="canonical" href="https://waiav123.github.io/payment-failed-status-still-active/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Subscription Still Active After Payment Failed: Four Fields Called “Active”">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does my subscription still say active if the payment failed?","acceptedAnswer":{"@type":"Answer","text":"Because “active” is written by the billing system and describes the subscription, not the payment. After a declined charge the subscription stays active while a retry is scheduled. The charge and the status are handled by two different systems, and the status almost always lags the payment."}},
+{"@type":"Question","name":"Does active mean I was charged?","acceptedAnswer":{"@type":"Answer","text":"No. A declined authorization leaves no line on your card statement at all. If there is no charge on the statement, nothing was taken, whatever the plan page says. The only field that reflects the failure immediately is the bank statement, not the product page."}},
+{"@type":"Question","name":"How long does the retry window last?","acceptedAnswer":{"@type":"Answer","text":"No vendor covered here publishes a number of days for the retry window before access changes. The help pages describe retries and describe recovery as steps you take, but do not attach a duration. Any specific day count you read is community observation or an estimate."}},
+{"@type":"Question","name":"Should I cancel to stop it looking active?","acceptedAnswer":{"@type":"Answer","text":"No. Cancelling during a retry window ends the subscription you were trying to keep, and it does not clear the outstanding invoice. Cancel is the right action only when you actually want the plan to end, and even then it takes effect at the end of the paid period."}},
+{"@type":"Question","name":"Will my access stop as soon as the charge fails?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Access to paid features is checked by the product, and that check often keeps working past the failed charge. It is revoked when the product decides to downgrade or suspend, which can be later than the charge and later than the first retry."}}
+]}
+</script>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#e3e3e3;--accent:#0f5c4d;--bg:#fbfaf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:#fff}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+h1{font-size:1.75rem;line-height:1.35;margin:32px 0 10px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.lead{font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f1eb;font-weight:600}
+caption{caption-side:top;text-align:left;color:var(--muted);font-size:13px;padding-bottom:6px}
+code{background:#efeee9;padding:1px 5px;border-radius:3px;font-size:13px}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid var(--line);background:#fff;color:#333;font-size:14px}
+.callout{border-left:3px solid var(--accent);background:#fff;padding:12px 16px;margin:24px 0;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;color:var(--muted);font-size:13px;background:#fff}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">Subscription Notes</a>
+    <nav>
+      <a href="/subscription-downgraded-to-free/">Downgraded to free</a>
+      <a href="/charged-but-not-activated/">Charged but not activated</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Subscription still active after payment failed: four things that read “active”</h1>
+  <p class="meta">Checked 15 December 2026 · about 1,900 words · 8 minute read</p>
+
+  <p class="lead">Three different things are called “active”, and only one of them has anything to do with whether your money moved. When a payment fails, the field you are looking at is usually not the one that failed.</p>
+
+  <p>This page is about one specific contradiction: the card was declined, the billing page shows an error, and yet the plan still reads active and the paid features still open. That is not a bug and not good news. It is two systems writing two different records on two different schedules, and you are reading the one that lags.</p>
+
+  <section id="still-active">
+    <h2>Why your subscription still says active after a failed payment</h2>
+
+    <table>
+      <caption>Four things that can read “active” after a failed payment</caption>
+      <thead>
+        <tr>
+          <th scope="col">What you are looking at</th>
+          <th scope="col">Who writes that field</th>
+          <th scope="col">What a failed payment actually does to it</th>
+          <th scope="col">When it changes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The plan name on your account page</td>
+          <td>The product, in its own database</td>
+          <td>Usually nothing at first</td>
+          <td>Only when the product decides to downgrade</td>
+        </tr>
+        <tr>
+          <td>“Active” next to the subscription</td>
+          <td>The billing system, not the product</td>
+          <td>Stays active while a retry is scheduled</td>
+          <td>When retries run out, not when the first attempt fails</td>
+        </tr>
+        <tr>
+          <td>Whether you can still open the paid features</td>
+          <td>The product’s access check</td>
+          <td>Often keeps working past the failed charge</td>
+          <td>When access is revoked, which can be later than the charge</td>
+        </tr>
+        <tr>
+          <td>The card authorization on your bank statement</td>
+          <td>Your bank or card issuer</td>
+          <td>A failed authorization leaves no charge at all</td>
+          <td>Immediately, and it is the only one that reflects the failure</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>So a page that says “active” while your card was declined is not necessarily a mistake, and it is not a promise that you were charged. It means the billing system has not given up yet. The charge and the status are written by two different systems on two different schedules, and the status almost always lags.</p>
+
+    <p>Read the table from the bottom up if you want the shortest path: the statement is the only field that answers “did money move”, it answers within a day or two, and it never says “active”. Everything above it is a record about the future, not about the past.</p>
+
+    <div class="callout">
+      <b>One line:</b> “active” describes the subscription, not the payment. They are written by different systems and they are allowed to disagree.
+    </div>
+  </section>
+
+  <h2>Why the two systems are allowed to disagree</h2>
+
+  <p>A subscription is not one object. It is at least three: a plan record that says which tier you are entitled to, a billing record that says what has been invoiced and paid, and an access record that says what the product will let you open right now. A renewal touches the billing record first. The plan record and the access record are updated by separate jobs, and neither is required to fire at the same moment.</p>
+
+  <p>That is why the failure shows up in one place and not the others, and it is why the order of what you see is predictable:</p>
+
+  <ol>
+    <li><b>First:</b> the payment page reports the decline, or the bank app shows a pending attempt that never settles.</li>
+    <li><b>Then, sometimes days later:</b> the billing record gets marked past due, and a retry is scheduled.</li>
+    <li><b>Then, if retries run out:</b> the plan record is downgraded, and only after that does the access record stop letting you in.</li>
+  </ol>
+
+  <p>Each of those three steps belongs to a different owner, so each one has a different fix. This is the same split that makes <a href="/subscription-downgraded-to-free/">a downgrade to free</a> look like one event when it is four, and that makes <a href="/charged-but-not-activated/">charged but not activated</a> look like the opposite problem when it is the same wiring read from the other end.</p>
+
+  <h2>How long the retry window lasts</h2>
+
+  <p>No vendor covered here publishes a number of days for the retry window before access changes. The help pages describe that retries happen, and they describe the steps you take to recover, but they do not attach a duration to the window. Any specific day count you read elsewhere is community observation or an estimate, and it is worth treating it as one.</p>
+
+  <p>What is published is the shape of the sequence: a failed renewal does not cancel the plan, the vendor retries, and the subscription stays listed while that happens. That shape is enough to decide what to do, because it tells you the status you are reading is provisional. A provisional status is not something to act on; it is something to wait out or to settle.</p>
+
+  <blockquote>If a page tells you “your plan will be cancelled in N days”, ask which document that number came from. In our checks of the Adobe, Microsoft and consumer AI help centres, none of them state one.</blockquote>
+
+  <h2>What this looks like on the three products people search for most</h2>
+
+  <p>The search results for this question are dominated by three vendors. The wording differs, but the split is the same in all three.</p>
+
+  <h3>Adobe</h3>
+  <p>A failed renewal does not cancel the plan. Adobe keeps the subscription listed and retries the card, and the plan page continues to show the paid tier. The restart path is a separate page from the payment path, which is why “reactivate” and “retry payment” are two different actions in the help centre. People who read “reactivate” as “fix my declined card” end up on the wrong page and conclude the button does nothing.</p>
+
+  <h3>Microsoft</h3>
+  <p>The Microsoft 365 and Azure billing portals separate subscription state from payment state. A subscription can read active with a past-due invoice attached to it. The Q&amp;A threads on this topic are almost all people seeing exactly that pair and reading it as a contradiction. It is not a contradiction; it is the normal shape of a subscription during a retry window.</p>
+
+  <h3>ChatGPT and similar consumer AI plans</h3>
+  <p>The billing page and the plan badge are rendered from different calls. After a declined renewal the badge can survive longer than the payment page’s error message, and the two can disagree for the length of the retry window. When they disagree, the billing page is the one that is talking about money; the badge is talking about entitlement.</p>
+
+  <h2>What to check, in this order</h2>
+
+  <ol>
+    <li><b>Open the billing page, not the plan page.</b> The plan page shows what tier you are on. The billing page shows what happened to the money. The contradiction only exists because these are two pages.</li>
+    <li><b>Look for a past-due invoice, not for the word “active”.</b> A past-due invoice with an active subscription is the normal state during a retry window.</li>
+    <li><b>Check the card itself.</b> A declined authorization leaves no line on your statement. If there is no line, nothing was taken, whatever the plan page says.</li>
+    <li><b>Do not cancel to “fix” it.</b> Cancelling during a retry window can end the subscription you were trying to keep, and it does not clear the past-due invoice.</li>
+  </ol>
+
+  <h2>The past-due invoice is the field worth reading</h2>
+
+  <p>Most of the confusion on this topic comes from reading the subscription status when the useful field is the invoice status. The two answer different questions, and only the invoice answers “what do I owe and what will be tried next”.</p>
+
+  <table>
+    <caption>Three invoice states and what each one means for your plan</caption>
+    <thead>
+      <tr><th>Invoice state</th><th>What it means</th><th>What the plan will do</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Paid</td>
+        <td>The charge went through, possibly after a retry</td>
+        <td>Stays active; the failed attempt behind it is history</td>
+      </tr>
+      <tr>
+        <td>Past due, with a retry pending</td>
+        <td>The charge failed and another attempt is scheduled</td>
+        <td>Stays active during the window, then changes if the retry also fails</td>
+      </tr>
+      <tr>
+        <td>Uncollectible or written off</td>
+        <td>Retries were exhausted</td>
+        <td>Downgrade or suspension follows, and the timing is the vendor’s, not yours</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>If you can see only one of these three states, you can predict the next step without knowing any day counts. That is the whole value of the field: it turns “why does it still say active” into “which of three things am I waiting for”.</p>
+
+  <h2>Four things that make it worse</h2>
+
+  <ul>
+    <li><b>Cancelling to stop the contradiction.</b> Cancel ends the subscription at the end of the paid period and does not touch the outstanding invoice. You lose the plan you wanted and still owe the money.</li>
+    <li><b>Adding a new card and assuming it is settled.</b> A new card changes which instrument will be tried next. It does not pay the invoice that already failed, and it does not retroactively re-authorise anything.</li>
+    <li><b>Opening a dispute before the retry window closes.</b> A dispute is a claim about a charge that was taken. During a retry window there is usually no taken charge to dispute, so the claim is about nothing, and the record it leaves sits on the account rather than the card. The three actions are not interchangeable, which is why <a href="/code-51-declined/">declined, refunded and disputed</a> are described separately.</li>
+    <li><b>Ignoring it until access stops.</b> The status being provisional does not mean it is stable. Retries run out on the vendor’s schedule, not yours, and the downgrade lands when it lands.</li>
+  </ul>
+
+  <h2>How it ends: three outcomes</h2>
+
+  <table>
+    <caption>What the subscription looks like after the retry window resolves</caption>
+    <thead>
+      <tr><th>Outcome</th><th>How you know</th><th>What to do next</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>The retry succeeds</td>
+        <td>The invoice reads paid and the statement shows the charge</td>
+        <td>Nothing. The failed attempt is history and the plan continues on its normal cycle</td>
+      </tr>
+      <tr>
+        <td>Retries are exhausted</td>
+        <td>The invoice reads uncollectible or disappears, and the plan drops a tier or locks</td>
+        <td>Pay the outstanding balance if you want the plan back; a downgrade is reversible, the invoice is not</td>
+      </tr>
+      <tr>
+        <td>You cancel during the window</td>
+        <td>The subscription reads cancelled with an end date</td>
+        <td>Access continues to that date, then stops. The invoice still needs settling</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Notice what is missing from that table: nothing in it requires you to know how many days a retry takes. The three outcomes are distinguishable from the invoice state alone, and the invoice state is visible on the billing page in every product covered here.</p>
+
+  <h2>Why this page exists</h2>
+
+  <p>The question “why is my subscription still active when my payment failed” has an answer that is one sentence long, and that sentence is not on any of the vendor pages that rank for it. The vendor pages answer adjacent questions: how to retry a payment, how to reactivate a plan, why a charged account did not activate. None of them addresses the pair of facts that produces the search: the charge failed, and the status did not.</p>
+
+  <p>So this page does one thing: it separates the four fields, tells you which one is authoritative for which question, and stops there. No account, no brokerage, no service.</p>
+
+  <h2>FAQ</h2>
+
+  <details>
+    <summary>Why does my subscription still say active if the payment failed?</summary>
+    <p>Because “active” is written by the billing system and describes the subscription, not the payment. After a declined charge the subscription stays active while a retry is scheduled. The charge and the status are handled by two different systems, and the status almost always lags the payment.</p>
+  </details>
+
+  <details>
+    <summary>Does active mean I was charged?</summary>
+    <p>No. A declined authorization leaves no line on your card statement at all. If there is no charge on the statement, nothing was taken, whatever the plan page says. The only field that reflects the failure immediately is the bank statement, not the product page.</p>
+  </details>
+
+  <details>
+    <summary>How long does the retry window last?</summary>
+    <p>No vendor covered here publishes a number of days. The help pages describe retries and describe recovery as steps you take, but do not attach a duration. Any specific day count you read is community observation or an estimate.</p>
+  </details>
+
+  <details>
+    <summary>Should I cancel to stop it looking active?</summary>
+    <p>No. Cancelling during a retry window ends the subscription you were trying to keep, and it does not clear the outstanding invoice. Cancel is the right action only when you actually want the plan to end, and even then it takes effect at the end of the paid period.</p>
+  </details>
+
+  <details>
+    <summary>Will my access stop as soon as the charge fails?</summary>
+    <p>Usually not. Access to paid features is checked by the product, and that check often keeps working past the failed charge. It is revoked when the product decides to downgrade or suspend, which can be later than the charge and later than the first retry.</p>
+  </details>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/subscription-downgraded-to-free/">Subscription downgraded to free</a> — the same wiring, after the retry window has already ended.</li>
+    <li><a href="/charged-but-not-activated/">Charged but not activated</a> — the opposite direction: money moved, access did not.</li>
+    <li><a href="/code-51-declined/">Card declined: seven refusal reasons and who owns each</a> — why the charge failed in the first place.</li>
+    <li><a href="/charged-after-free-trial/">Charged after a free trial</a> — the renewal that usually produces this question.</li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Publicly documented information only. No accounts, no payments, no brokerage. Prices and policies are as published by each vendor and can change without notice.
+  </div>
+</footer>
+
+</body>
+</html>

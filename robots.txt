@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waiav123.github.io/payment-failed-status-still-active/sitemap.xml
