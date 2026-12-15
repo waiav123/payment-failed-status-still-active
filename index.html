@@ -15,7 +15,8 @@
 {"@type":"Question","name":"Does active mean I was charged?","acceptedAnswer":{"@type":"Answer","text":"No. A declined authorization leaves no line on your card statement at all. If there is no charge on the statement, nothing was taken, whatever the plan page says. The only field that reflects the failure immediately is the bank statement, not the product page."}},
 {"@type":"Question","name":"How long does the retry window last?","acceptedAnswer":{"@type":"Answer","text":"No vendor covered here publishes a number of days for the retry window before access changes. The help pages describe retries and describe recovery as steps you take, but do not attach a duration. Any specific day count you read is community observation or an estimate."}},
 {"@type":"Question","name":"Should I cancel to stop it looking active?","acceptedAnswer":{"@type":"Answer","text":"No. Cancelling during a retry window ends the subscription you were trying to keep, and it does not clear the outstanding invoice. Cancel is the right action only when you actually want the plan to end, and even then it takes effect at the end of the paid period."}},
-{"@type":"Question","name":"Will my access stop as soon as the charge fails?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Access to paid features is checked by the product, and that check often keeps working past the failed charge. It is revoked when the product decides to downgrade or suspend, which can be later than the charge and later than the first retry."}}
+{"@type":"Question","name":"Will my access stop as soon as the charge fails?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Access to paid features is checked by the product, and that check often keeps working past the failed charge. It is revoked when the product decides to downgrade or suspend, which can be later than the charge and later than the first retry."}},
+{"@type":"Question","name":"How long until the subscription cancels after a failed payment?","acceptedAnswer":{"@type":"Answer","text":"There are three stages between the decline and the cancellation: the retry window, an optional grace or restricted period, and the downgrade job. Only the first is usually published, and no vendor covered here publishes a day count for it. A subscription still on the paid plan past a quoted number of days usually means the page described stage one while the account is sitting in stage two."}}
 ]}
 </script>
 <style>
@@ -142,6 +143,61 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
 
   <blockquote>If a page tells you “your plan will be cancelled in N days”, ask which document that number came from. In our checks of the Adobe, Microsoft and consumer AI help centres, none of them state one.</blockquote>
 
+  <section id="how-long-until-cancel">
+  <h2>How long until the subscription actually cancels</h2>
+
+  <p>A failed payment does not cancel anything. It starts a clock. Between the first decline and the point where the plan is gone, there are usually three distinct stages, and each one is controlled by a different thing. Knowing which stage you are in tells you what you can still do.</p>
+
+  <table>
+    <caption>The three stages between a failed payment and a cancelled subscription</caption>
+    <thead>
+      <tr>
+        <th scope="col">Stage</th>
+        <th scope="col">What the subscription reads</th>
+        <th scope="col">Who sets how long it lasts</th>
+        <th scope="col">What still works</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. Retry window</td>
+        <td>Active, and the billing system is still trying</td>
+        <td>The merchant and the card network's retry rules, not the calendar</td>
+        <td>Everything. This is the stage where a fixed card usually saves the plan</td>
+      </tr>
+      <tr>
+        <td>2. Grace or restricted period</td>
+        <td>Often still listed as active, sometimes flagged</td>
+        <td>The product, if it offers one at all. Many offer none</td>
+        <td>Usually read access, sometimes nothing. Paid features may already be gone</td>
+      </tr>
+      <tr>
+        <td>3. Cancelled</td>
+        <td>No longer a subscription, or downgraded to a free tier</td>
+        <td>The product's own downgrade job, on its own schedule</td>
+        <td>The free tier, if one exists. Data retention is a separate clock again</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>There is no universal number for any of the three. That is not evasion: the length of stage 1 is a merchant setting bounded by card network rules, and the length of stage 2 is a product decision that many companies simply do not make. A page that promises "your subscription cancels after X days" is describing one company's configuration, not a rule.</p>
+
+  <h3>What to look at on the account page, in order</h3>
+
+  <ol>
+    <li><strong>The billing page, for a past-due invoice.</strong> If one is there, you are in stage 1 or 2, and the subscription has not been cancelled. Nothing was written off yet.</li>
+    <li><strong>The retry indicator, if the product shows one.</strong> Some show "we will try again on…", most do not. Its presence means stage 1 is still running.</li>
+    <li><strong>The plan badge, last.</strong> It is the slowest field to move and the least informative. A badge that still says the paid tier is not evidence that the retry succeeded.</li>
+    <li><strong>Your card statement.</strong> If there is no line at all, no money moved, whatever the other three say.</li>
+  </ol>
+
+  <h3>Why "it says cancels in X days" is usually wrong</h3>
+
+  <p>The number people quote is almost always the retry window, which is the shortest of the three stages and the one a merchant is most likely to publish. The grace period and the downgrade job come after it, and neither has to be announced anywhere. So a subscription sitting past the quoted window with the plan still on is not a bug in the page you read. It means the page described stage 1 and you are looking at stage 2.</p>
+
+  <p><b>One line:</b> a failed payment starts a clock, not a cancellation. The clock has three stages, only the first one is published, and the plan badge is the last thing to move.</p>
+  </section>
+
   <h2>What this looks like on the three products people search for most</h2>
 
   <p>The search results for this question are dominated by three vendors. The wording differs, but the split is the same in all three.</p>
@@ -252,6 +308,11 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding:22px 0;colo
   <details>
     <summary>How long does the retry window last?</summary>
     <p>No vendor covered here publishes a number of days. The help pages describe retries and describe recovery as steps you take, but do not attach a duration. Any specific day count you read is community observation or an estimate.</p>
+  </details>
+
+  <details>
+    <summary>How long until the subscription cancels after a failed payment?</summary>
+    <p>Three stages sit between the decline and the cancellation: the retry window, an optional grace or restricted period, and the downgrade job. Only the first is usually published, and no vendor covered here publishes a day count for it. A subscription still on the paid plan past a quoted number of days usually means the page described stage one while the account is sitting in stage two.</p>
   </details>
 
   <details>
